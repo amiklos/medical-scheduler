@@ -1,0 +1,57 @@
+<div>
+    <div class="form-row">
+        <div class="form-group">
+            <label class="form-control">Lastname</label>
+            <input type="input" required class="form-control-label" [(ngModel)]="user.lastName" />
+        </div>
+        <div class="form-group">
+            <label class="form-control">Firstname</label>
+            <input type="input" required class="form-control-label" [(ngModel)]="user.firstName" />
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="form-group">
+            <label class="form-control">Phone</label>
+            <input type="phone" required class="form-control-label" [(ngModel)]="user.phone" />
+        </div>
+        <div class="form-group">
+            <label class="form-control">Email</label>
+            <input type="input" required class="form-control-label" [(ngModel)]="user.email" />
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="form-group">
+            <label class="form-control">Role</label>
+            <input type="input" required class="form-control-label" [(ngModel)]="user.role" />
+        </div>
+    </div>
+    @if (user.lastName == null || user.lastName.trim() == '') {
+    <div class="alert-modal" [ngClass]="'alert-' + alertType">
+        <div class="alert-content">
+            LastName is requiredc
+        </div>
+        <button (click)="closeAlert()" class="alert-btn">OK</button>
+    </div>
+    } @else {
+    <div class="form-group">
+        <button (click)="submitUser()" class="submit-btn">Add User</button>
+    </div>
+    <div *ngIf="submitMessage" class="submit-message" [ngClass]="submitStatus">
+        {{submitMessage}}
+    </div>
+    }
+</div>
+
+<!-- Custom Alert Modal -->
+<div *ngIf="showAlert" class="alert-overlay">
+    <div class="alert-modal" [ngClass]="'alert-' + alertType">
+        <div class="alert-header">
+            <span class="alert-icon">{{ alertType === 'success' ? '✓' : '✕' }}</span>
+            <span class="alert-title">{{ alertType === 'success' ? 'Success' : 'Error' }}</span>
+        </div>
+        <div class="alert-content">
+            {{ alertMessage }}
+        </div>
+        <button (click)="closeAlert()" class="alert-btn">OK</button>
+    </div>
+</div>

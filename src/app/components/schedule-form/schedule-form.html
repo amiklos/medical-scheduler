@@ -1,0 +1,31 @@
+<div class="list-container">
+  <h2>User List</h2>
+  <div class="list-view">
+    @if (employees && employees.length > 0) {
+      @for (e of employees; track e.id) {
+      <div class="list-item">
+      <span class="list-index">{{$index + 1 }}</span>
+      <div class="list-details">
+        <div class="list-name">{{ e.lastName }} {{ e.firstName }}</div>
+        <div class="list-info-row">
+          <span class="info-label">Phone:</span>
+          <span class="info-value">{{ e.phone }}</span>
+        </div>
+        <div class="list-info-row">
+          <span class="info-label">Email:</span>
+          <span class="info-value">{{ e.email }}</span>
+        </div>
+        <div class="list-info-row">
+          <span class="info-label">Role:</span>
+          <span class="info-value">{{ e.role }}</span>
+        </div>
+      </div>
+      <button (click)="editUser(e)" class="edit-btn" title="Edit user">✎</button>
+      <button (click)="deleteUser($index, e.id)" class="delete-btn" title="Delete user">✕</button>
+      </div>
+    }
+    } @else {
+    <div class="no-data">No data available</div>
+    }
+  </div>
+</div>
